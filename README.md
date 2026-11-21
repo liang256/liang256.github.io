@@ -84,6 +84,7 @@ Create a post from a scaffold in `scaffolds/`:
 
 ```sh
 npx hexo weekly                        # next weekly post, auto-numbered (see below)
+npx hexo log                           # next log post, auto-numbered (see below)
 npx hexo new "my-title"                # scaffolds/post.md
 npx hexo new leetcode "two-sum"        # scaffolds/leetcode.md
 npx hexo new draft "idea"              # source/_drafts/
@@ -101,6 +102,17 @@ npx hexo weekly "Rain and Tools"   # → title "Weekly Notes 0015: Rain and Tool
 ```
 
 The command is defined in `scripts/weekly.js` (Hexo loads `scripts/` automatically). Don't use `npx hexo new weekly` without a title: Hexo reads a lone `weekly` as the title and creates a normal post called "weekly".
+
+### Log posts
+
+`npx hexo log` works the same way for `log-NNNN.md`, using `scaffolds/log.md` (category `Log`):
+
+```sh
+npx hexo log                    # → 2026/11/log-0004.md, title "Log 0004"
+npx hexo log "Small Tools"      # → title "Log 0004: Small Tools"
+```
+
+The command is defined in `scripts/log.js`.
 
 ## Publishing
 
