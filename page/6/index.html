@@ -132,6 +132,105 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
+    <link itemprop="mainEntityOfPage" href="https://liang256.github.io/2022/06/01/go-protobuf/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Liang Chen">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="/tmp/bucket">
+      <meta itemprop="description" content="A personal archive of experiments, poems, art, notes, and thoughts by Leon Chen.">
+    </span>
+    
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="undefined | /tmp/bucket">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2022/06/01/go-protobuf/" class="post-title-link" itemprop="url">GO: Proto Buffer</a>
+        </h2>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">Posted on</span>
+
+      <time title="Created: 2022-06-01 21:57:43" itemprop="dateCreated datePublished" datetime="2022-06-01T21:57:43+08:00">2022-06-01</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">In</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/Go/" itemprop="url" rel="index"><span itemprop="name">Go</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+          <p>Doc:<br><a target="_blank" rel="noopener external nofollow noreferrer" href="https://developers.google.com/protocol-buffers/docs/gotutorial">https://developers.google.com/protocol-buffers/docs/gotutorial</a></p>
+<h3 id="Proto-Buffer"><a href="#Proto-Buffer" class="headerlink" title="Proto Buffer"></a>Proto Buffer</h3><p>Download Proto Buffer:<br><a target="_blank" rel="noopener external nofollow noreferrer" href="https://developers.google.com/protocol-buffers/docs/downloads">https://developers.google.com/protocol-buffers/docs/downloads</a></p>
+<p>Check if <code>protoc</code> installed</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$ </span><span class="language-bash">protoc --version</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="Install-protoc-gen-go"><a href="#Install-protoc-gen-go" class="headerlink" title="Install protoc-gen-go"></a>Install <code>protoc-gen-go</code></h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$ </span><span class="language-bash">go install google.golang.org/protobuf/cmd/protoc-gen-go@latest</span></span><br></pre></td></tr></table></figure>
+<p>Add these text to <code>~/.bashrc</code> or <code>~/.zshrc</code> (depends on what shell you use)</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">export GOPATH=$HOME/go</span><br><span class="line">export PATH=$PATH:$GOPATH/bin</span><br></pre></td></tr></table></figure>
+<p>This step is important to avoid <code>Error &quot;protoc-gen-go: program not found or is not executable&quot;</code></p>
+<h3 id="proto-File"><a href="#proto-File" class="headerlink" title=".proto File"></a><code>.proto</code> File</h3><p><code>.proto</code> example:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">syntax = &quot;proto3&quot;;</span><br><span class="line"></span><br><span class="line">package proto;</span><br><span class="line"></span><br><span class="line">option go_package =&quot;../proto&quot;; // avoid &quot;unable to determine go import path&quot;</span><br><span class="line"></span><br><span class="line">message Request &#123;</span><br><span class="line">    int64 a = 1;</span><br><span class="line">    int64 b = 2;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">message Response &#123;</span><br><span class="line">    int64 result = 1;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">service AddService &#123;</span><br><span class="line">    rpc Add(Request) returns (Response);</span><br><span class="line">    rpc Multiply(Request) returns (Response);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>Scaffolding:</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">project/</span><br><span class="line">└── proto/</span><br><span class="line">   └── package.proto</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h3 id="Compile"><a href="#Compile" class="headerlink" title="Compile"></a>Compile</h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$ </span><span class="language-bash"><span class="built_in">cd</span> proto</span></span><br><span class="line"><span class="meta prompt_">$ </span><span class="language-bash">protoc --go_out=plugins=grpc:. service.proto</span>   </span><br></pre></td></tr></table></figure>
+<p><code>plugins=grpc</code> is needed or the output file will lack some functions</p>
+<h3 id="Install-grpc"><a href="#Install-grpc" class="headerlink" title="Install grpc"></a>Install <code>grpc</code></h3><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta prompt_">$ </span><span class="language-bash">go get -u google.golang.org/grpc</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h3><ul>
+<li>How to Solve Error: unable to determine go import path: <a target="_blank" rel="noopener external nofollow noreferrer" href="https://developpaper.com/protocol-gen-go-unable-to-determine-go-import-path-when-exporting-protocol/">https://developpaper.com/protocol-gen-go-unable-to-determine-go-import-path-when-exporting-protocol/</a></li>
+</ul>
+
+      
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+        <div class="post-eof"></div>
+      
+    </footer>
+  </article>
+</div>
+
+
+
+
+    
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
     <link itemprop="mainEntityOfPage" href="https://liang256.github.io/2022/05/23/rust-borsh-serialize/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
@@ -1039,84 +1138,6 @@
 <h2 id="Reference"><a href="#Reference" class="headerlink" title="Reference"></a>Reference</h2><ul>
 <li><a target="_blank" rel="noopener external nofollow noreferrer" href="https://docs.solana.com/cli/usage">https://docs.solana.com/cli/usage</a></li>
 </ul>
-
-      
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-        <div class="post-eof"></div>
-      
-    </footer>
-  </article>
-</div>
-
-
-
-
-    
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="">
-    <link itemprop="mainEntityOfPage" href="https://liang256.github.io/2022/04/21/level-up-github-profile/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/avatar.gif">
-      <meta itemprop="name" content="Liang Chen">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="/tmp/bucket">
-      <meta itemprop="description" content="A personal archive of experiments, poems, art, notes, and thoughts by Leon Chen.">
-    </span>
-    
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="undefined | /tmp/bucket">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          <a href="/2022/04/21/level-up-github-profile/" class="post-title-link" itemprop="url">升級個人 GitHub Profile</a>
-        </h2>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">Posted on</span>
-
-      <time title="Created: 2022-04-21 21:12:08" itemprop="dateCreated datePublished" datetime="2022-04-21T21:12:08+08:00">2022-04-21</time>
-    </span>
-
-  
-</div>
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-          <p><a target="_blank" rel="noopener external nofollow noreferrer" href="http://github.com/liang256"><img src="/2022/04/21/level-up-github-profile/my_profile.png"></a></p>
-<h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>找工作時，個人的 GitHub 常常會是一個審核的重點，可以看到這個人有做過哪些專案、code 寫的乾不乾淨、是否有參與什麼貢獻等。而 profile 頁會是別人進來最先會看到的，所以得好好整理才行，好給人好的第一印象！</p>
-<p>跟面試一樣，簡短俐落的內容效果最好！除此之外，因應平台屬性不同，調性也可以有所不同。像是在 Linkedin 可以寫得專業點，給人可信任的感覺，因為主要是給 HR 看的；而在 GitHub 則多數是工程師才會進來看，也就是可能的未來同事或合作夥伴，所以可以弄得活潑點，展現個人魅力、或創意，如果能讓人看了有「哇！我會想跟他工作」或「哈哈，這個人好幽默」的感覺，我想就是不錯的 profile 了。</p>
-<h3 id="內容"><a href="#內容" class="headerlink" title="內容"></a>內容</h3><p>沒有標準答案。但如果完全沒有方向的話，建議以「簡潔、俐落」為目標。可以適時的加點 emoji 可以讓畫面顏色比較豐富、也可以給人不那麼嚴肅的印象。</p>
-<p>如果還是不知該如何起手，這邊分享一個別人做好的 <a target="_blank" rel="noopener external nofollow noreferrer" href="https://rahuldkjain.github.io/gh-profile-readme-generator/">GitHub Profile Generator</a> 😂，可以快速的弄出一個版本，之後有想法再慢慢調整。</p>
-<p>連結：<a target="_blank" rel="noopener external nofollow noreferrer" href="https://rahuldkjain.github.io/gh-profile-readme-generator/">https://rahuldkjain.github.io/gh-profile-readme-generator/</a></p>
-<h3 id="Badges"><a href="#Badges" class="headerlink" title="Badges"></a>Badges</h3><p>然後 FB、twitter、個人部落格等連結，我推薦使用 badge，簡潔又美觀！效果如下</p>
-<p><a target="_blank" rel="noopener external nofollow noreferrer" href="https://medium.com/@lightfish-uhuhu"><img src="https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white" alt="Medium"></a></p>
-<p>也附上我找到線上別人做好的 badge 資源，可以找需要的使用：<br><a target="_blank" rel="noopener external nofollow noreferrer" href="https://github.com/Ileriayo/markdown-badges#usage">https://github.com/Ileriayo/markdown-badges#usage</a></p>
-<h3 id="Gif"><a href="#Gif" class="headerlink" title="Gif"></a>Gif</h3><p>最後，因為 GitHub 有支援可以上傳 gif，所以如果有想法，放上一張吸睛的動圖會是很讚的選擇～</p>
 
       
     </div>
